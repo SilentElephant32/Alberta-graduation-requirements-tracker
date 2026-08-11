@@ -1,0 +1,486 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f0f2f5;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    position: relative;
+}
+
+h1 {
+    color: #667eea;
+    margin-bottom: 10px;
+    font-size: 2.5em;
+}
+
+.subtitle {
+    color: #666;
+    margin-bottom: 20px;
+    font-size: 1.1em;
+}
+
+.section-subtitle {
+    color: #666;
+    margin-bottom: 10px;
+    font-size: 0.9em;
+}
+
+.loading {
+    text-align: center;
+    padding: 40px;
+    color: #667eea;
+    font-size: 1.2em;
+}
+
+.error {
+    background: #fee;
+    border: 2px solid #fcc;
+    padding: 20px;
+    border-radius: 10px;
+    color: #c33;
+    margin: 20px 0;
+}
+
+.course-section {
+    margin-bottom: 40px;
+}
+
+.course-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid #667eea;
+}
+
+.course-title {
+    font-size: 1.8em;
+    color: #333;
+}
+
+.course-stats {
+    font-size: 1.1em;
+    color: #667eea;
+    font-weight: bold;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 30px;
+    background: #f0f0f0;
+    border-radius: 15px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.progress-fill {
+    height: 100%;
+    background: #667eea;
+    transition: width 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+}
+
+.assignments-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 15px;
+}
+
+.assignment-item {
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 10px;
+    border: 2px solid #e0e0e0;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.assignment-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.assignment-item.completed {
+    background: #e8f5e9;
+    border-color: #4caf50;
+}
+
+.checkbox {
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    cursor: pointer;
+    accent-color: #667eea;
+}
+
+.assignment-name {
+    flex: 1;
+    color: #333;
+    font-size: 1em;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.credit-badge {
+    font-size: 0.85em;
+    color: #667eea;
+    background: rgba(102, 126, 234, 0.1);
+    padding: 2px 8px;
+    border-radius: 12px;
+    margin-left: 10px;
+    font-weight: bold;
+}
+
+.assignment-item.completed .credit-badge {
+    color: #4caf50;
+    background: rgba(76, 175, 80, 0.1);
+}
+
+.assignment-item.completed .assignment-name {
+    text-decoration: none; /* Remove strikethrough from container so badge isn't struck */
+    color: #666;
+}
+
+/* Dark Mode Styles */
+body.dark-mode {
+    background: #1a1a1a;
+    color: #f0f0f0;
+}
+
+body.dark-mode .container {
+    background: #2d2d2d;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+
+body.dark-mode h1, 
+body.dark-mode .course-title,
+body.dark-mode .assignment-name {
+    color: #f0f0f0;
+}
+
+body.dark-mode .subtitle,
+body.dark-mode .section-subtitle {
+    color: #aaa;
+}
+
+body.dark-mode .assignment-item {
+    background: #333;
+    border-color: #444;
+}
+
+body.dark-mode .assignment-item:hover {
+    background: #3d3d3d;
+}
+
+body.dark-mode .assignment-item.completed {
+    background: #1e3a23;
+    border-color: #2e5a35;
+}
+
+body.dark-mode .assignment-item.completed .assignment-name {
+    color: #888;
+}
+
+body.dark-mode .credit-badge {
+    color: #8ca0ff;
+    background: rgba(140, 160, 255, 0.15);
+}
+
+body.dark-mode .assignment-item.completed .credit-badge {
+    color: #81c784;
+    background: rgba(129, 199, 132, 0.15);
+}
+
+/* Toggle Switch Styles */
+.theme-switch-wrapper {
+    display: flex;
+    align-items: center;
+    position: absolute;
+    top: 30px;
+    right: 30px;
+}
+
+.theme-switch {
+    display: inline-block;
+    height: 24px;
+    position: relative;
+    width: 50px;
+}
+
+.theme-switch input {
+    display: none;
+}
+
+.slider {
+    background-color: #ccc;
+    bottom: 0;
+    cursor: pointer;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    transition: .4s;
+}
+
+.slider:before {
+    background-color: #fff;
+    bottom: 4px;
+    content: "";
+    height: 16px;
+    left: 4px;
+    position: absolute;
+    transition: .4s;
+    width: 16px;
+}
+
+input:checked + .slider {
+    background-color: #667eea;
+}
+
+input:checked + .slider:before {
+    transform: translateX(26px);
+}
+
+.slider.round {
+    border-radius: 34px;
+}
+
+.slider.round:before {
+    border-radius: 50%;
+}
+
+.theme-switch-wrapper em {
+    margin-left: 10px;
+    font-size: 0.9rem;
+    font-style: normal;
+    color: #666;
+}
+
+body.dark-mode .theme-switch-wrapper em {
+    color: #aaa;
+}
+
+.credits-section {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    border: 1px solid #eee;
+}
+
+.credits-section h3 {
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.credits-control {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    font-size: 1.5em;
+    margin-bottom: 10px;
+}
+
+#credits-slider {
+    width: 100%;
+    max-width: 300px;
+    height: 10px;
+    border-radius: 5px;
+    background: #d3d3d3;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+#credits-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background: #667eea;
+    cursor: pointer;
+    transition: background .15s ease-in-out;
+}
+
+#credits-slider::-webkit-slider-thumb:hover {
+    background: #5568d3;
+}
+
+.credits-subtitle {
+    color: #888;
+    font-size: 0.9em;
+}
+
+/* Dark Mode for Credits Section */
+body.dark-mode .credits-section {
+    background: #2d2d2d;
+    border-color: #444;
+}
+
+body.dark-mode .credits-section h3 {
+    color: #f0f0f0;
+}
+
+body.dark-mode #credits-slider {
+    background: #555;
+}
+
+body.dark-mode .credits-subtitle {
+    color: #aaa;
+}
+
+.add-course-section {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    border: 1px solid #eee;
+}
+
+.add-course-section h3 {
+    color: #333;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.add-course-inputs {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.add-course-inputs input {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1em;
+}
+
+.add-course-inputs input[type="text"] {
+    flex: 2;
+    min-width: 200px;
+}
+
+.add-course-inputs input[type="number"] {
+    width: 80px;
+}
+
+.add-course-inputs button {
+    background: #4caf50; /* Green color for add button */
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 5px rgba(76, 175, 80, 0.3);
+}
+
+.add-course-inputs button:hover {
+    background: #43a047;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(76, 175, 80, 0.4);
+}
+
+.add-course-inputs button:active {
+    transform: translateY(0);
+}
+
+.remove-btn {
+    background: none;
+    border: none;
+    color: #ff5252;
+    font-size: 1.2em;
+    cursor: pointer;
+    padding: 0 5px;
+    margin-left: 10px;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+
+.remove-btn:hover {
+    background: none;
+    opacity: 1;
+    transform: scale(1.1);
+    box-shadow: none;
+}
+
+/* Dark Mode for Add Course Section */
+body.dark-mode .add-course-section {
+    background: #2d2d2d;
+    border-color: #444;
+}
+
+body.dark-mode .add-course-section h3 {
+    color: #f0f0f0;
+}
+
+body.dark-mode .add-course-inputs input {
+    background: #333;
+    border-color: #444;
+    color: #f0f0f0;
+}
+
+body.dark-mode .remove-btn {
+    color: #ff8a80;
+}
+
+.actions-section {
+    margin-top: 40px;
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.clear-btn {
+    background: #ff5252;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 5px rgba(255, 82, 82, 0.3);
+}
+
+.clear-btn:hover {
+    background: #ff1744;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(255, 82, 82, 0.4);
+}
+
+body.dark-mode .actions-section {
+    border-color: #444;
+}

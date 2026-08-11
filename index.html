@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alberta High School Diploma</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="theme-switch-wrapper">
+            <label class="theme-switch" for="checkbox">
+                <input type="checkbox" id="checkbox" />
+                <div class="slider round"></div>
+            </label>
+            <em>Dark Mode</em>
+        </div>
+        <h1>Alberta High School Diploma</h1>
+        <p class="subtitle">Graduation Requirements Tracker</p>
+        
+
+
+        <div class="credits-section">
+            <h3>Total Credits Earned</h3>
+            <div class="credits-control">
+                <input type="range" id="credits-slider" min="0" max="150" value="0" oninput="updateCreditsDisplay(this.value)" onchange="manualCreditsUpdate(this.value)">
+                <span id="credits-display">0</span> / 100
+            </div>
+            <p class="credits-subtitle">Slide to add extra credits from other courses</p>
+        </div>
+
+        <div class="add-course-section">
+            <h3>Add Custom Course</h3>
+            <div class="add-course-inputs">
+                <input type="text" id="new-course-name" placeholder="Course Name (e.g. Art 10)">
+                <input type="number" id="new-course-credits" placeholder="Credits" value="5" min="1" max="35">
+                <button onclick="addCustomCourse()">Add Course</button>
+            </div>
+        </div>
+        
+        <div id="content">
+            <!-- Content will be loaded here -->
+        </div>
+
+        <div class="actions-section">
+            <button class="clear-btn" onclick="clearProgress()">Clear All Progress</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
